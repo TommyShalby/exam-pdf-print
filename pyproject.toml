@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exam-pdf-print"
+version = "0.1.0"
+description = "Extract question pages from exam PDFs and generate compact A4 printable PDFs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Quanshui" }
+]
+dependencies = [
+  "PyMuPDF>=1.23"
+]
+keywords = ["pdf", "exam", "printing", "a4", "pymupdf"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+exam-pdf-print = "exam_pdf_print.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
